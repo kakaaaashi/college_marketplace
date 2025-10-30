@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ item[1] }} - College Marketplace</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>College Marketplace</h1>
+    </div>
+  </header>
+
+  <main class="wrap small">
+    <a href="/" class="back-link">← Back to Home</a>
+
+    <div class="detail-card">
+      <div class="detail-left">
+        {% if item[5] %}
+          <img src="/static/{{ item[5] }}" alt="{{ item[1] }}" class="detail-img" />
+        {% else %}
+          <img src="https://via.placeholder.com/600x400?text=No+Image" alt="No image" class="detail-img" />
+        {% endif %}
+      </div>
+      <div class="detail-right">
+        <h2>{{ item[1] }}</h2>
+        <p class="price large">₹{{ item[2] }}</p>
+        <p><strong>Description:</strong><br/>{{ item[3] }}</p>
+        <p><strong>Contact:</strong> {{ item[4] }}</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Rutuja Sarpe — College Marketplace (Mini Project)</p>
+    </div>
+  </footer>
+</body>
+</html>

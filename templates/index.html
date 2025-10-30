@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>College Marketplace</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>College Marketplace</h1>
+      <p class="tag">Buy & Sell Used Study Materials — Student Project</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="top-actions">
+      <a href="/add" class="btn primary">+ Add Item</a>
+    </div>
+
+    <section class="items-grid">
+      {% if not items %}
+        <p class="muted">No items yet. Be the first to add!</p>
+      {% endif %}
+      {% for item in items %}
+      <article class="card">
+        <a href="/item/{{ item[0] }}" class="img-wrap">
+          {% if item[5] %}
+            <img src="/static/{{ item[5] }}" alt="{{ item[1] }}" />
+          {% else %}
+            <img src="https://via.placeholder.com/400x300?text=No+Image" alt="No image" />
+          {% endif %}
+        </a>
+        <div class="card-body">
+          <h2 class="item-title"><a href="/item/{{ item[0] }}">{{ item[1] }}</a></h2>
+          <p class="price">₹{{ item[2] }}</p>
+          <p class="desc">{{ item[3] | truncate(80) }}</p>
+          <div class="card-actions">
+            <a href="/item/{{ item[0] }}" class="btn">View</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Rutuja Sarpe — College Marketplace (Mini Project)</p>
+    </div>
+  </footer>
+</body>
+</html>

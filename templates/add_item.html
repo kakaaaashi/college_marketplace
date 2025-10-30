@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Item - College Marketplace</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>College Marketplace</h1>
+    </div>
+  </header>
+
+  <main class="wrap small">
+    <h2>Add an item</h2>
+    <form method="POST" enctype="multipart/form-data" class="form-card">
+      <label>Item name</label>
+      <input type="text" name="name" required placeholder="e.g., Geometry Drafter" />
+
+      <label>Price (₹)</label>
+      <input type="text" name="price" required placeholder="e.g., 150" />
+
+      <label>Description</label>
+      <textarea name="desc" rows="4" required placeholder="Short description (condition, brand)"></textarea>
+
+      <label>Contact (phone or email)</label>
+      <input type="text" name="contact" required placeholder="e.g., 9876543210 / abc@mail.com" />
+
+      <label>Photo</label>
+      <input type="file" name="image" accept="image/*" />
+
+      <div style="margin-top:12px;">
+        <button class="btn primary" type="submit">Add Item</button>
+        <a href="/" class="btn">Cancel</a>
+      </div>
+    </form>
+    <p class="muted small">Tip: Use clear photos and short descriptions — makes selling easier.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Made by Rutuja Sarpe — College Marketplace (Mini Project)</p>
+    </div>
+  </footer>
+</body>
+</html>
